@@ -1,0 +1,36 @@
+name: Documentation checks
+
+on:
+  pull_request:
+    paths:
+      - "**/*.md"
+      - "README.md"
+      - "scripts/validate_docs.py"
+      - ".github/workflows/docs-validation.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "**/*.md"
+      - "README.md"
+      - "scripts/validate_docs.py"
+      - ".github/workflows/docs-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-docs:
+    name: Validate Markdown links and code fences
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Validate documentation
+        run: python scripts/validate_docs.py
