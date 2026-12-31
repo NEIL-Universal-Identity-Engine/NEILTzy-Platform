@@ -437,4 +437,6 @@ Maturity states are **Specified → Designed → Implemented → Tested → Vali
 
 The following require explicit review before implementation: canonical manifest schema; stable ID namespace; contract registry format; trust/provenance root and key lifecycle; capability evidence freshness; canonical error code registry; adapter isolation primitive per host; secret-manager interface; audit delivery guarantees; and the approved contract between Mells Compute Engine and NEIL OS resource governance.
 
+The review proposals, recommended baselines, decision owners, and required evidence are tracked in the [Universal Adapter Decision Register](UNIVERSAL-ADAPTER-DECISION-REGISTER.md). The register is explicitly marked **proposed for review**; its recommendations are not approvals or implementation authorization.
+
 **Exit condition for Architecture Stage 1:** the contract, mapping model, compatibility gate, capability model, permission boundary, lifecycle, and failure policy are reviewed and approved. Only then should implementation work begin.
