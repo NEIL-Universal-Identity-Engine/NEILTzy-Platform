@@ -115,6 +115,12 @@ NEIL OS capabilities must be tracked separately as:
 
 No subsystem should be marked implemented, tested, or validated solely because it appears in this architecture document. Evidence and version references belong in the NEIL OS repository and release records.
 
+### 3.6 System settings and device capabilities
+
+The NEIL OS settings architecture includes security and privacy, application and storage management, battery and power, and system/device information. These capabilities are divided between NEIL-managed environment controls and privileged host-OS/device controls.
+
+See the [NEIL OS System Settings & Device Capability Reference](docs/NEIL-OS-SYSTEM-SETTINGS-CAPABILITY-REFERENCE.md) for the feature map, host-authority boundaries, and security requirements.
+
 ## 4. System Directory
 
 | System | Primary responsibility | Repository |
