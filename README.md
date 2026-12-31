@@ -121,6 +121,15 @@ The NEIL OS settings architecture includes security and privacy, application and
 
 See the [NEIL OS System Settings & Device Capability Reference](docs/NEIL-OS-SYSTEM-SETTINGS-CAPABILITY-REFERENCE.md) for the feature map, host-authority boundaries, and security requirements.
 
+
+## 3.7 Architecture frameworks and integration contracts
+
+The following documents define the cross-system architecture targets. They are specifications and frameworks, not implementation claims:
+
+- [Universal Adapter Architecture](docs/UNIVERSAL-ADAPTER-ARCHITECTURE.md) — adapter contract, provider/protocol mapping, compatibility, capability detection, permission/trust boundaries, lifecycle, and failure isolation.
+- [NEIL OS Architecture Framework](docs/NEIL-OS-ARCHITECTURE-FRAMEWORK.md) — layered host-based environment and the 14-module responsibility framework.
+- [Cross-System Integration Architecture](docs/CROSS-SYSTEM-INTEGRATION-ARCHITECTURE.md) — ecosystem responsibility boundaries, integration contracts, compatibility, and verification gates.
+
 ## 4. System Directory
 
 | System | Primary responsibility | Repository |
