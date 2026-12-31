@@ -125,6 +125,7 @@ See the [NEIL OS System Settings & Device Capability Reference](docs/NEIL-OS-SYS
 
 The following documents define the cross-system architecture targets. They are specifications and frameworks, not implementation claims:
 
+- [NEIL OS Full Architecture Blueprint](docs/NEIL-OS-FULL-ARCHITECTURE-BLUEPRINT.md) — detailed 14-module blueprint, system contracts, lifecycle, resource governance, migration/recovery, and staged roadmap.
 - [Universal Adapter Architecture](docs/UNIVERSAL-ADAPTER-ARCHITECTURE.md) — adapter contract, provider/protocol mapping, compatibility, capability detection, permission/trust boundaries, lifecycle, and failure isolation.
 - [Universal Adapter Decision Register](docs/UNIVERSAL-ADAPTER-DECISION-REGISTER.md) — proposed baselines and explicit review gates for the adapter architecture's open decisions; proposals are not approvals.
 - [NEIL OS Architecture Framework](docs/NEIL-OS-ARCHITECTURE-FRAMEWORK.md) — layered host-based environment and the 14-module responsibility framework.
