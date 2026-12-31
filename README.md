@@ -174,7 +174,11 @@ The roadmap is staged and subject to architecture review:
 4. Validate process lifecycle, storage, permissions, resource governance, I/O adapters, and shell integration.
 5. Expand to native runtime and device-level capabilities only when platform access, security, and compatibility requirements are satisfied.
 
-## 8. Status
+## 8. Documentation Quality Checks
+
+The repository includes a dependency-free Markdown validator at `scripts/validate_docs.py`. The GitHub Actions workflow `.github/workflows/docs-validation.yml` runs it for documentation changes on pull requests and pushes to `main`. It checks local Markdown link targets and balanced fenced-code delimiters. A passing check validates these documentation mechanics only; it does not certify architecture, security, runtime behavior, or implementation readiness.
+
+## 9. Status
 
 This repository is the **Ecosystem Master Index**. Its documentation describes intended architecture and repository responsibilities; it does not itself implement or deploy the systems listed above.
 
