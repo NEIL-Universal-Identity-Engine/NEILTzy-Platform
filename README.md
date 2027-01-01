@@ -178,6 +178,8 @@ The roadmap is staged and subject to architecture review:
 
 The repository includes a dependency-free Markdown validator at `scripts/validate_docs.py`. The GitHub Actions workflow `.github/workflows/docs-validation.yml` runs it for documentation changes on pull requests and pushes to `main`. It checks local Markdown link targets and balanced fenced-code delimiters. A passing check validates these documentation mechanics only; it does not certify architecture, security, runtime behavior, or implementation readiness.
 
+The architecture review and acceptance gates are documented in [`docs/ARCHITECTURE-REVIEW-AND-ACCEPTANCE-CHECKLIST.md`](docs/ARCHITECTURE-REVIEW-AND-ACCEPTANCE-CHECKLIST.md). This is a review aid, not an approval record or implementation authorization.
+
 ## 9. Status
 
 This repository is the **Ecosystem Master Index**. Its documentation describes intended architecture and repository responsibilities; it does not itself implement or deploy the systems listed above.
