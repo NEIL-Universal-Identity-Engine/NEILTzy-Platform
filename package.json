@@ -1,0 +1,17 @@
+{
+  "name": "neiltzy-platform",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "NEILTzy Platform runtime and ecosystem integration layer",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "check": "node --check src/integrations/platform-core-consumer.js && node --check src/worker.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "neiltzy-core": "https://codeload.github.com/NEIL-Universal-Identity-Engine/NEILTzy-Core/tar.gz/4728f88d146d5424a95e9814bae090e4cf45ad212cf7cc39d0bebdc49eee38a3"
+  }
+}
