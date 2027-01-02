@@ -88,6 +88,65 @@ test("does not authorize or execute a forged identity request", async () => {
   assert.equal(events.length, 0);
 });
 
+
+test("rejects x-neiltzy-principal spoofing before handler or audit", async () => {
+  let executed = false;
+  const { consumer, events } = makeConsumer();
+  const result = await consumer.runGuardedOperation({
+    ...baseOperation,
+    request: request({ "x-neiltzy-principal": "attacker" }),
+    handler: async () => {
+      executed = true;
+      return { ok: true };
+    },
+  });
+
+  assert.equal(result.code, "FORGED_IDENTITY_HEADER");
+  assert.equal(executed, false);
+  assert.equal(events.length, 0);
+});
+
+test("fails closed for invalid NUIE verification without writing audit", async () => {
+  for (const verify of [
+    async () => null,
+    async () => ({ ok: false, code: "TOKEN_INVALID" }),
+    async () => { throw new Error("NUIE unavailable"); },
+  ]) {
+    let executed = false;
+    const { consumer, events } = makeConsumer({ verify });
+    const result = await consumer.runGuardedOperation({
+      ...baseOperation,
+      handler: async () => {
+        executed = true;
+        return { ok: true };
+      },
+    });
+
+    assert.equal(result.ok, false);
+    assert.equal(executed, false);
+    assert.equal(events.length, 0);
+  }
+});
+
+test("returns AUDIT_WRITE_FAILED when required audit append fails", async () => {
+  let executed = false;
+  const { consumer, events } = makeConsumer({
+    append: async () => ({ ok: false, code: "AUDIT_UNAVAILABLE" }),
+  });
+  const result = await consumer.runGuardedOperation({
+    ...baseOperation,
+    handler: async () => {
+      executed = true;
+      return { ok: true };
+    },
+  });
+
+  assert.equal(result.code, "AUDIT_WRITE_FAILED");
+  assert.equal(result.phase, "before-operation");
+  assert.equal(executed, false);
+  assert.equal(events.length, 1);
+});
+
 test("requires an explicit owner scope and enforces the verified subject", async () => {
   const { consumer } = makeConsumer();
   const missing = await consumer.runGuardedOperation({
