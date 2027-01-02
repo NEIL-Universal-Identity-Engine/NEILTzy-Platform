@@ -12,6 +12,6 @@
     "test": "node --test"
   },
   "dependencies": {
-    "neiltzy-core": "git+https://github.com/NEIL-Universal-Identity-Engine/NEILTzy-Core.git#4728f88d146d5424a95e9814bae090e4cf45ad212cf7cc39d0bebdc49eee38a3"
+    "neiltzy-core": "https://codeload.github.com/NEIL-Universal-Identity-Engine/NEILTzy-Core/tar.gz/4728f88d146d5424a95e9814bae090e4cf45ad212cf7cc39d0bebdc49eee38a3"
   }
 }
