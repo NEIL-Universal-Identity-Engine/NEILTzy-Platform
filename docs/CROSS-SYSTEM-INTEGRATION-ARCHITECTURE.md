@@ -18,7 +18,7 @@
 
 | System | Owns | Must not assume |
 |---|---|---|
-| NEILTzy Platform | Ecosystem index, cross-system architecture map and governance references | Runtime execution or privileges |
+| NEILTzy Platform | Ecosystem index, cross-system architecture map, governance references, and Platform-side integration adapters | Core intelligence, identity authority, NEIL-OS lifecycle, compute execution, or self-granted privileges |
 | NEILTzy AI | Central AI intelligence, task planning, model/provider orchestration within grants | Host privileges, identity authority, unrestricted hardware |
 | NEILTzy Core | Core intelligence and decision logic inside NEILTzy AI | Ownership of the entire platform or NUIE authority |
 | Mells Compute Engine | Named compute component; detailed contract pending | Unspecified physical GPU/VRAM or host resource access |
