@@ -1,14 +1,30 @@
 import { createPlatformCoreConsumer } from "./integrations/platform-core-consumer.js";
 
-export function createPlatformWorker({
+function responseStatus(outcome) {
+  if (outcome?.ok) return 200;
+  if (Number.isInteger(outcome?.status) && outcome.status >= 400 && outcome.status <= 599) {
+    return outcome.status;
+  }
+  if (outcome?.code === "AUDIT_WRITE_FAILED") return 503;
+  if (outcome?.code === "OPERATION_FAILED") return 500;
+  if (outcome?.code === "IDENTITY_RESOLVER_UNAVAILABLE") return 503;
+  if (outcome?.code === "UNAUTHORIZED_PRINCIPAL") return 401;
+  return 403;
+}
+
+export function createPlatformConsumerWorker({
   coreContractVersion,
   authRuntime,
   coreCatalog,
   coreAudit,
-  expectedOwnerResolver,
+  resolveExpectedOwner,
+  dispatchOperation,
 }) {
-  if (typeof expectedOwnerResolver !== "function") {
-    throw new TypeError("expectedOwnerResolver must be a function");
+  if (typeof resolveExpectedOwner !== "function") {
+    throw new TypeError("resolveExpectedOwner must be a function");
+  }
+  if (typeof dispatchOperation !== "function") {
+    throw new TypeError("dispatchOperation must be a function");
   }
 
   const consumer = createPlatformCoreConsumer({
@@ -19,12 +35,13 @@ export function createPlatformWorker({
   });
 
   return Object.freeze({
-    async fetch(request, env) {
+    async fetch(request, env, ctx) {
       const url = new URL(request.url);
 
       if (url.pathname === "/health") {
         return Response.json({
           ok: true,
+          service: "neiltzy-platform",
           compatibility: consumer.compatibility,
         });
       }
@@ -38,7 +55,7 @@ export function createPlatformWorker({
 
       let expectedOwner;
       try {
-        expectedOwner = await expectedOwnerResolver(request, env);
+        expectedOwner = await resolveExpectedOwner(request, env);
       } catch {
         return Response.json(
           { ok: false, code: "OWNER_SCOPE_RESOLUTION_FAILED" },
@@ -46,21 +63,35 @@ export function createPlatformWorker({
         );
       }
 
-      const outcome = await consumer.runGuardedOperation({
-        request,
-        env,
-        expectedOwner,
-        eventType: `platform.http.${url.pathname}`,
-        resource: url.pathname,
-        handler: async ({ principal, owner }) => ({
-          ok: true,
-          actor: principal,
-          owner,
-        }),
-      });
+      try {
+        const outcome = await consumer.runGuardedOperation({
+          request,
+          env,
+          expectedOwner,
+          eventType: `platform.http.${url.pathname}`,
+          resource: url.pathname,
+          handler: ({ principal, owner, compatibility }) =>
+            dispatchOperation({
+              request,
+              env,
+              url,
+              ctx,
+              principal,
+              owner,
+              compatibility,
+            }),
+        });
 
-      const status = outcome?.ok ? 200 : 403;
-      return Response.json(outcome, { status });
+        return Response.json(outcome, { status: responseStatus(outcome) });
+      } catch {
+        return Response.json(
+          { ok: false, code: "PLATFORM_RUNTIME_FAILED" },
+          { status: 500 },
+        );
+      }
     },
   });
 }
+
+// Backward-compatible export for existing consumers.
+export const createPlatformWorker = createPlatformConsumerWorker;

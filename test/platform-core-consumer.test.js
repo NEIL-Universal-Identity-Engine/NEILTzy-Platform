@@ -248,3 +248,24 @@ test("requires a handler before entering the operation", async () => {
   assert.equal(result.code, "OPERATION_HANDLER_REQUIRED");
   assert.equal(events.length, 0);
 });
+test("fails closed when the audit sink throws before the operation", async () => {
+  let executed = false;
+  const { consumer, events } = makeConsumer({
+    append: async () => {
+      throw new Error("audit storage unavailable");
+    },
+  });
+  const result = await consumer.runGuardedOperation({
+    ...baseOperation,
+    handler: async () => {
+      executed = true;
+      return { ok: true };
+    },
+  });
+
+  assert.equal(result.code, "AUDIT_WRITE_FAILED");
+  assert.equal(result.phase, "before-operation");
+  assert.equal(result.detail.code, "AUDIT_UNAVAILABLE");
+  assert.equal(executed, false);
+  assert.equal(events.length, 1);
+});

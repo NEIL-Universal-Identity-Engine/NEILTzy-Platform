@@ -1,0 +1,10 @@
+{
+  "name": "neiltzy-platform-consumer",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-06-01",
+  "vars": {
+    "NEILTZY_SYSTEM_ID": "neiltzy-platform",
+    "NEILTZY_ENVIRONMENT": "draft",
+    "NEILTZY_LOG_LEVEL": "info"
+  }
+}
