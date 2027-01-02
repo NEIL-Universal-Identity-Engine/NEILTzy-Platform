@@ -11,12 +11,10 @@ export const PLATFORM_CONSUMER_CONTRACT = Object.freeze({
 });
 
 const FORBIDDEN_IDENTITY_HEADERS = Object.freeze([
-  // Platform-facing identity aliases.
   "x-neiltzy-owner",
   "x-neiltzy-subject",
   "x-neiltzy-principal",
   "x-actor-id",
-  // Core identity-guard headers; reject these before invoking Core as well.
   "x-mells-subject",
   "x-owner-id",
   "x-user-id",
@@ -48,15 +46,11 @@ export function createPlatformCoreConsumer({
     async verifyRequest(request, env) {
       try {
         const verified = await authRuntime?.verifyRequest?.(request, env);
-        // Core's contract expects a verified principal, not an auth result
-        // envelope. Any explicit denial or malformed result fails closed.
         if (!verified || verified.ok === false || !verified.subject || !verified.principalType) {
           return null;
         }
         return verified;
       } catch {
-        // Authentication infrastructure errors must never reach the handler
-        // or create audit records.
         return null;
       }
     },
@@ -69,6 +63,17 @@ export function createPlatformCoreConsumer({
     coreCatalog,
     coreAudit,
   });
+
+  async function appendAuditSafely(event, auth) {
+    try {
+      const result = await connector.appendAudit(event, auth);
+      return result?.ok
+        ? result
+        : result ?? { ok: false, code: "AUDIT_UNAVAILABLE" };
+    } catch {
+      return { ok: false, code: "AUDIT_UNAVAILABLE" };
+    }
+  }
 
   async function runGuardedOperation({
     request,
@@ -95,18 +100,17 @@ export function createPlatformCoreConsumer({
     );
     if (!auth?.ok) return auth ?? { ok: false, code: "UNAUTHORIZED" };
 
-    // Write an intent record before allowing the mutation to execute. If the
-    // audit sink is unavailable, fail closed and do not invoke the handler.
-    const intentAudit = await connector.appendAudit(
-      {
-        type: eventType,
-        resource,
-        status: "started",
-      },
+    const intentAudit = await appendAuditSafely(
+      { type: eventType, resource, status: "started" },
       auth
     );
     if (!intentAudit?.ok) {
-      return { ok: false, code: "AUDIT_WRITE_FAILED", phase: "before-operation", detail: intentAudit };
+      return {
+        ok: false,
+        code: "AUDIT_WRITE_FAILED",
+        phase: "before-operation",
+        detail: intentAudit,
+      };
     }
 
     let result;
@@ -117,7 +121,7 @@ export function createPlatformCoreConsumer({
         compatibility: auth.compatibility,
       });
     } catch (error) {
-      const failureAudit = await connector.appendAudit(
+      const failureAudit = await appendAuditSafely(
         {
           type: eventType,
           resource,
@@ -142,7 +146,7 @@ export function createPlatformCoreConsumer({
       };
     }
 
-    const completionAudit = await connector.appendAudit(
+    const completionAudit = await appendAuditSafely(
       {
         type: eventType,
         resource,
