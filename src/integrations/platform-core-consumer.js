@@ -44,10 +44,28 @@ export function createPlatformCoreConsumer({
   coreCatalog,
   coreAudit,
 }) {
+  const guardedAuthRuntime = {
+    async verifyRequest(request, env) {
+      try {
+        const verified = await authRuntime?.verifyRequest?.(request, env);
+        // Core's contract expects a verified principal, not an auth result
+        // envelope. Any explicit denial or malformed result fails closed.
+        if (!verified || verified.ok === false || !verified.subject || !verified.principalType) {
+          return null;
+        }
+        return verified;
+      } catch {
+        // Authentication infrastructure errors must never reach the handler
+        // or create audit records.
+        return null;
+      }
+    },
+  };
+
   const connector = createPlatformCoreConnector({
     coreContractVersion,
     platformContract,
-    authRuntime,
+    authRuntime: guardedAuthRuntime,
     coreCatalog,
     coreAudit,
   });
