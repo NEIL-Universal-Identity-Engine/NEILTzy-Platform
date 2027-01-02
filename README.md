@@ -3,9 +3,9 @@
 **Universal Intelligence, Identity & Operating Environment.**  
 **Complex Internally. Simple Externally.**
 
-NEILTzy Platform is the central information and architecture index for the NEIL ecosystem. It documents how the ecosystem's systems relate, where their authoritative repositories live, and how their capabilities are intended to evolve.
+NEILTzy Platform is the ecosystem integration and governance layer. It maintains the cross-system architecture map and provides the thin operational adapters that connect authorized Platform operations to NEILTzy Core contracts. It does not duplicate Core intelligence, NUIE identity authority, NEIL-OS lifecycle ownership, or Mells compute execution.
 
-> This repository is an information and governance entry point. It is not a substitute for the source code, technical specifications, or release records maintained by each system's own repository.
+> This repository owns Platform-side integration/runtime adapters and their conformance tests. Each system's authoritative implementation remains in its own repository; architecture documents here are maps and contracts, not proof that every capability is implemented.
 
 ## 1. Platform Overview
 
