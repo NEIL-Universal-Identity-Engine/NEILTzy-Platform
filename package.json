@@ -8,7 +8,7 @@
     "node": ">=20"
   },
   "scripts": {
-    "check": "node --check src/integrations/platform-core-consumer.js",
+    "check": "node --check src/integrations/platform-core-consumer.js && node --check src/worker.js",
     "test": "node --test"
   },
   "dependencies": {
